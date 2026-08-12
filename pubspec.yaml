@@ -1,0 +1,23 @@
+name: preview_executor
+description: >
+  Execute an ordered list of steps, each of which states what it would do
+  before anything runs — and is held to it. Transport-neutral engine behind
+  CLI plan/apply and HTTP dry-run.
+version: 0.1.0
+
+repository: https://github.com/ccisnedev/preview_executor
+homepage: https://github.com/ccisnedev/preview_executor
+issue_tracker: https://github.com/ccisnedev/preview_executor/issues
+documentation: https://pub.dev/documentation/preview_executor/latest
+
+environment:
+  sdk: ^3.8.1
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.24.0
+
+topics:
+  - dry-run
+  - plan-apply
+  - macss
