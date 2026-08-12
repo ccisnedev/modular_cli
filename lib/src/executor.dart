@@ -63,10 +63,20 @@ class PreviewExecutor {
         );
       }
 
-      if (actual.verb != claimed.verb || actual.target != claimed.target) {
-        discrepancies.add(
-          Discrepancy(index: index, claimed: claimed, actual: actual),
-        );
+      // A pending value that came back null is an answer; one whose key never
+      // arrived is not, and the step after this one would read past it.
+      final missing = claimed.pending
+          .where((name) => !actual.values.containsKey(name))
+          .toList();
+
+      final discrepancy = Discrepancy(
+        index: index,
+        claimed: claimed,
+        actual: actual,
+        missingValues: missing,
+      );
+      if (discrepancy.actedDifferently || missing.isNotEmpty) {
+        discrepancies.add(discrepancy);
       }
 
       outcomes.add(actual);
