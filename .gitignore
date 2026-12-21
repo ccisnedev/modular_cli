@@ -20,4 +20,7 @@ cleanrooms/
 
 # The requisitions themselves. The published GitHub issue is the artifact of
 # record — these are working copies of it.
-docs/requisitions/
+code/packages/*/docs/requisitions/
+
+# Local agent worktrees.
+.claude/worktrees/

@@ -5,9 +5,9 @@ description: >
   and automatic TTY detection. Built on cli_router.
 version: 0.11.0
 
-repository: https://github.com/macss-dev/modular_cli_sdk
-homepage: https://github.com/macss-dev/modular_cli_sdk
-issue_tracker: https://github.com/macss-dev/modular_cli_sdk/issues
+repository: https://github.com/ccisnedev/modular_cli/tree/main/code/packages/modular_cli_sdk/dart
+homepage: https://github.com/ccisnedev/modular_cli
+issue_tracker: https://github.com/ccisnedev/modular_cli/issues
 documentation: https://pub.dev/documentation/modular_cli_sdk/latest
 
 environment:

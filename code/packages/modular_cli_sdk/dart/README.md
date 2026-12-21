@@ -172,7 +172,7 @@ ModularCli(
 
 `--plan` produces a **report**, not an executable plan. Nothing reads it back:
 `--apply` re-previews immediately before it acts, so there is no saved plan that
-can go stale. See [ADR 0002](docs/adr/0002-a-command-previews-through-a-separate-method.md).
+can go stale. See [ADR 0002](../docs/adr/0002-a-command-previews-through-a-separate-method.md).
 
 ## Testing a command
 
@@ -215,7 +215,7 @@ post-install child process, and every message that tells a user to *run*
 something. None of those breaks the build.
 
 Two hosts have made this migration.
-[ADR 0003](docs/adr/0003-adopting-commands-changes-everything-that-ever-typed-them.md)
+[ADR 0003](../docs/adr/0003-adopting-commands-changes-everything-that-ever-typed-them.md)
 records what it cost them and the three obligations that follow, including a
 test that sweeps your own sources for messages naming a command without a mode
 — derived from the catalog, so it cannot drift from your registrations:
@@ -528,7 +528,7 @@ extracts or touches a real PATH.
 
 `InstallationPlugin` is extracted from macss's and inquiry's own
 `upgrade`/`uninstall` commands (see
-[`docs/installation-parity.md`](docs/installation-parity.md) for what each
+[`docs/installation-parity.md`](../docs/installation-parity.md) for what each
 CLI did before, and what it does through this plugin now). Only Windows and
 Linux are supported; macOS is not, and `PlatformOps.current()` throws
 `UnsupportedError` there, the same as both source CLIs. Adopting it means
@@ -602,7 +602,7 @@ so there was no precedent to extract. See
 [issue #34](https://github.com/ccisnedev/modular_cli_sdk/issues/34) if you
 need them back. `MacosPlatformOps` was removed the same way, for the same
 reason: see the macOS row in
-[`docs/installation-parity.md`](docs/installation-parity.md).
+[`docs/installation-parity.md`](../docs/installation-parity.md).
 
 **Breaking, from 0.7.0.** Every 0.7.0 installation type (`CliFileSystem`,
 `CliPlatform`, `CliProcessLauncher`, the cleanup-worker machinery behind
@@ -774,9 +774,9 @@ ModularCli → Module → Query   → Business Logic  → Output → formatted t
 ## Documentation
 
 - [API reference](https://pub.dev/documentation/modular_cli_sdk/latest/) — generated dartdoc on pub.dev
-- [docs/architecture.md](docs/architecture.md) — the stack, the command lifecycle, the conventions, and the symmetry with modular_api
-- [docs/roadmap.md](docs/roadmap.md) — what has shipped, and what is being considered
-- [docs/adr/](docs/adr/) — architecture decision records
+- [docs/architecture.md](../docs/architecture.md) — the stack, the command lifecycle, the conventions, and the symmetry with modular_api
+- [docs/roadmap.md](../docs/roadmap.md) — what has shipped, and what is being considered
+- [docs/adr/](../docs/adr/) — architecture decision records
 - [CHANGELOG.md](CHANGELOG.md) — the record of every release
 
 ---

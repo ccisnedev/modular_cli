@@ -1,7 +1,7 @@
 name: CI
 
-# Mirrors macss/.github/workflows/ci.yml, minus the path filter and
-# working-directory that exist there because macss is a monorepo.
+# One job per package and language. Today the only one is
+# modular_cli_sdk/dart; the others join as they move into this repository.
 #
 # Two systems rather than three: macOS is deferred by decision, recorded with
 # the specification for issue #15. The ecosystem's own precedent does not cover
@@ -20,6 +20,9 @@ jobs:
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: code/packages/modular_cli_sdk/dart
     strategy:
       fail-fast: false
       matrix:
