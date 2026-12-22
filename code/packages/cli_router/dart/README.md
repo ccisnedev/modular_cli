@@ -11,7 +11,7 @@ A trie based router for CLIs, using **spaces** between segments instead of
 > parameters, and every option that was read, losslessly.
 
 Version 0.2.0 is a breaking rewrite of option parsing and resolution. See
-[CHANGELOG.md](CHANGELOG.md) for the full list of changes if you are
+[CHANGELOG.md](https://github.com/ccisnedev/modular_cli/blob/main/code/packages/cli_router/CHANGELOG.md) for the full list of changes if you are
 upgrading from 0.1.x.
 
 ---

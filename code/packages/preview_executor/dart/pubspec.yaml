@@ -3,11 +3,11 @@ description: >
   Execute an ordered list of steps, each of which states what it would do
   before anything runs — and is held to it. Transport-neutral engine behind
   CLI plan/apply and HTTP dry-run.
-version: 0.1.0
+version: 0.1.0 # x-release-please-version
 
-repository: https://github.com/ccisnedev/preview_executor
-homepage: https://github.com/ccisnedev/preview_executor
-issue_tracker: https://github.com/ccisnedev/preview_executor/issues
+repository: https://github.com/ccisnedev/modular_cli/tree/main/code/packages/preview_executor/dart
+homepage: https://github.com/ccisnedev/modular_cli
+issue_tracker: https://github.com/ccisnedev/modular_cli/issues
 documentation: https://pub.dev/documentation/preview_executor/latest
 
 environment:

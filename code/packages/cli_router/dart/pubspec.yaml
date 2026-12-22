@@ -1,11 +1,11 @@
 name: cli_router
 description: >
   Router for CLIs inspired by shelf_router that uses spaces between segments instead of /
-version: 0.2.1
+version: 0.2.1 # x-release-please-version
 
-repository: https://github.com/macss-dev/cli_router
-homepage: https://github.com/macss-dev/cli_router
-issue_tracker: https://github.com/macss-dev/cli_router/issues
+repository: https://github.com/ccisnedev/modular_cli/tree/main/code/packages/cli_router/dart
+homepage: https://github.com/ccisnedev/modular_cli
+issue_tracker: https://github.com/ccisnedev/modular_cli/issues
 documentation: https://pub.dev/documentation/cli_router/latest
 
 environment:
