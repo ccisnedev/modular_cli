@@ -3,5 +3,5 @@
   "code/packages/cli_router": "0.2.1",
   "code/packages/modular_cli_sdk": "0.12.0",
   "code/packages/skillwire": "0.2.0",
-  "code/packages/datajack": "0.3.0"
+  "code/packages/datajack": "0.3.1"
 }

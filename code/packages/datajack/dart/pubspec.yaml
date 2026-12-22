@@ -3,7 +3,7 @@ description: >-
   The command-line surface of the skillwire package: a `skill` module of five
   routes that any modular_cli_sdk CLI mounts to deploy agent skills into AI
   coding hosts. The port a person plugs into; skillwire is the wire.
-version: 0.3.0 # x-release-please-version
+version: 0.3.1 # x-release-please-version
 repository: https://github.com/ccisnedev/modular_cli/tree/main/code/packages/datajack/dart
 homepage: https://github.com/ccisnedev/modular_cli
 issue_tracker: https://github.com/ccisnedev/modular_cli/issues

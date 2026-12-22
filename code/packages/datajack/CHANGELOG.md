@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/ccisnedev/modular_cli/compare/datajack-v0.3.0...datajack-v0.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** datajack admits modular_cli_sdk 0.12 ([dd04427](https://github.com/ccisnedev/modular_cli/commit/dd04427382539885de843ab1bb4ad9874e2d9047))
+
 ## 0.3.0
 
 Bumped to `modular_cli_sdk` ^0.11.0. The constraint `^0.8.1` admitted only
