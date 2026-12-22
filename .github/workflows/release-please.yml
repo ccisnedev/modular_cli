@@ -40,6 +40,10 @@ jobs:
       cli_router_version: ${{ steps.rp.outputs['code/packages/cli_router--version'] }}
       modular_cli_sdk: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--release_created'] }}
       modular_cli_sdk_version: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--version'] }}
+      skillwire: ${{ steps.rp.outputs['code/packages/skillwire--release_created'] }}
+      skillwire_version: ${{ steps.rp.outputs['code/packages/skillwire--version'] }}
+      datajack: ${{ steps.rp.outputs['code/packages/datajack--release_created'] }}
+      datajack_version: ${{ steps.rp.outputs['code/packages/datajack--version'] }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: rp
@@ -83,4 +87,30 @@ jobs:
     with:
       package: modular_cli_sdk
       version: ${{ needs.release-please.outputs.modular_cli_sdk_version }}
+    secrets: inherit
+
+  skillwire:
+    needs: [release-please, preview_executor]
+    if: >-
+      always()
+      && needs.release-please.outputs.skillwire == 'true'
+      && (needs.preview_executor.result == 'success' || needs.preview_executor.result == 'skipped')
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: skillwire
+      version: ${{ needs.release-please.outputs.skillwire_version }}
+    secrets: inherit
+
+  datajack:
+    needs: [release-please, cli_router, modular_cli_sdk, skillwire]
+    if: >-
+      always()
+      && needs.release-please.outputs.datajack == 'true'
+      && (needs.cli_router.result == 'success' || needs.cli_router.result == 'skipped')
+      && (needs.modular_cli_sdk.result == 'success' || needs.modular_cli_sdk.result == 'skipped')
+      && (needs.skillwire.result == 'success' || needs.skillwire.result == 'skipped')
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: datajack
+      version: ${{ needs.release-please.outputs.datajack_version }}
     secrets: inherit

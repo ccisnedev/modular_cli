@@ -39,6 +39,28 @@
           "path": "dart/pubspec.yaml"
         }
       ]
+    },
+    "code/packages/skillwire": {
+      "release-type": "simple",
+      "component": "skillwire",
+      "package-name": "skillwire",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "dart/pubspec.yaml"
+        }
+      ]
+    },
+    "code/packages/datajack": {
+      "release-type": "simple",
+      "component": "datajack",
+      "package-name": "datajack",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "dart/pubspec.yaml"
+        }
+      ]
     }
   }
 }

@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [preview_executor, cli_router, modular_cli_sdk]
+        package: [preview_executor, cli_router, modular_cli_sdk, skillwire, datajack]
         os: [ubuntu-latest, windows-latest]
 
     steps:
@@ -49,3 +49,35 @@ jobs:
       # installed CLI does and running from source does not.
       - name: dart test
         run: dart test
+
+  # A release may not leave an in-repo dependent behind. A package being
+  # released must not exclude a sibling's version, and its new version must
+  # not be excluded by any dependent's constraint, even a dependent that is
+  # not being released: widen it in a fix(deps) PR first, so it is released
+  # in the same Release PR. Only the packages whose version changes against
+  # the base branch are checked, so it bites on a Release PR and is a no-op
+  # elsewhere. It checks that a range admits the version; the dart job above
+  # is what tests a package against the sibling versions it resolves.
+  siblings:
+    name: versions · sibling constraints
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch the base branch
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git fetch --depth=1 origin "$BASE"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check constraints on siblings
+        env:
+          BASE: ${{ github.base_ref }}
+        run: python code/tests/sibling_constraints.py --base "origin/$BASE"
+
+      - name: Test the gate
+        run: python -m unittest discover -v -s code/tests -p "test_sibling_constraints.py"
