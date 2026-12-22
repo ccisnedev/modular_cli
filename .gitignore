@@ -24,3 +24,9 @@ code/packages/*/docs/requisitions/
 
 # Local agent worktrees.
 .claude/worktrees/
+
+# IDEs and coverage.
+.idea/
+.vscode/
+.DS_Store
+coverage/

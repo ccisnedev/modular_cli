@@ -1,7 +1,8 @@
 name: CI
 
-# One job per package and language. Today the only one is
-# modular_cli_sdk/dart; the others join as they move into this repository.
+# One job per package, language and system. Each package resolves its
+# siblings from pub.dev, the versions its pubspec admits; resolving them from
+# this repository instead is a later step.
 #
 # Two systems rather than three: macOS is deferred by decision, recorded with
 # the specification for issue #15. The ecosystem's own precedent does not cover
@@ -17,15 +18,16 @@ on:
   pull_request:
 
 jobs:
-  test:
-    name: Test (${{ matrix.os }})
+  dart:
+    name: dart · ${{ matrix.package }} (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     defaults:
       run:
-        working-directory: code/packages/modular_cli_sdk/dart
+        working-directory: code/packages/${{ matrix.package }}/dart
     strategy:
       fail-fast: false
       matrix:
+        package: [preview_executor, cli_router, modular_cli_sdk]
         os: [ubuntu-latest, windows-latest]
 
     steps:

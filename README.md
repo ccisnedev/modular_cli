@@ -8,10 +8,11 @@ answers in text or JSON, and fails with a structured error and an exit code.
 
 | Package | Languages | What it is |
 |---|---|---|
-| [`modular_cli_sdk`](code/packages/modular_cli_sdk/dart) | Dart | The framework: commands, queries, output, errors, help, plan/apply, installation |
+| [`preview_executor`](code/packages/preview_executor/dart) | Dart | Runs an ordered list of steps, each of which says what it would do before anything runs, and holds it to that |
+| [`cli_router`](code/packages/cli_router/dart) | Dart | Routes argv to handlers, with words separated by spaces instead of `/` |
+| [`modular_cli_sdk`](code/packages/modular_cli_sdk/dart) | Dart | The framework: commands, queries, output, errors, help, plan/apply, installation. Built on the two above |
 
-More packages of the same family move into this repository: `cli_router`,
-`preview_executor`, `skillwire` and `datajack`.
+`skillwire` and `datajack` move into this repository next.
 
 ## Layout
 

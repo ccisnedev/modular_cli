@@ -34,6 +34,10 @@ jobs:
       contents: write
       pull-requests: write
     outputs:
+      preview_executor: ${{ steps.rp.outputs['code/packages/preview_executor--release_created'] }}
+      preview_executor_version: ${{ steps.rp.outputs['code/packages/preview_executor--version'] }}
+      cli_router: ${{ steps.rp.outputs['code/packages/cli_router--release_created'] }}
+      cli_router_version: ${{ steps.rp.outputs['code/packages/cli_router--version'] }}
       modular_cli_sdk: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--release_created'] }}
       modular_cli_sdk_version: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--version'] }}
     steps:
@@ -47,12 +51,34 @@ jobs:
   # Publish order follows the dependency graph: preview_executor and
   # cli_router, then modular_cli_sdk, then skillwire, then datajack. Each
   # package that joins this repository gets a job here that `needs` the jobs
-  # of its in-repo dependencies, with the same always() guard as below, so a
+  # of its in-repo dependencies, with the always() guard modular_cli_sdk uses, so a
   # failed dependency stops its dependents and a skipped one does not.
 
-  modular_cli_sdk:
+  preview_executor:
     needs: release-please
-    if: needs.release-please.outputs.modular_cli_sdk == 'true'
+    if: needs.release-please.outputs.preview_executor == 'true'
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: preview_executor
+      version: ${{ needs.release-please.outputs.preview_executor_version }}
+    secrets: inherit
+
+  cli_router:
+    needs: release-please
+    if: needs.release-please.outputs.cli_router == 'true'
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: cli_router
+      version: ${{ needs.release-please.outputs.cli_router_version }}
+    secrets: inherit
+
+  modular_cli_sdk:
+    needs: [release-please, preview_executor, cli_router]
+    if: >-
+      always()
+      && needs.release-please.outputs.modular_cli_sdk == 'true'
+      && (needs.preview_executor.result == 'success' || needs.preview_executor.result == 'skipped')
+      && (needs.cli_router.result == 'success' || needs.cli_router.result == 'skipped')
     uses: ./.github/workflows/publish-package.yml
     with:
       package: modular_cli_sdk
