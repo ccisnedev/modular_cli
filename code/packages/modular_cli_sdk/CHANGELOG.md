@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format loosely follows [Keep a Changelog](https://keepachangelog.com/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.12.0](https://github.com/ccisnedev/modular_cli/compare/modular_cli_sdk-v0.11.0...modular_cli_sdk-v0.12.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* --apply always writes the plan to stderr before acting, also with --autoapprove and --quiet (under --json it travels as plan in the result). An exception that is not a CommandException ends as unexpected-error with exit code 1 and no stack trace; set MODULAR_CLI_TRACE=1 to print it.
+* **installation:** PlatformOps has a new member, defersDeletion; a class that implements PlatformOps must add it. expandArchive now extracts into a staging directory and runPostInstall runs against it.
+
+### Features
+
+* always show the plan under --apply, no stack traces, usage and constraint rendering ([#64](https://github.com/ccisnedev/modular_cli/issues/64)) ([fb82fd3](https://github.com/ccisnedev/modular_cli/commit/fb82fd394bdbc2ca9b4fbe5a4aac4fa28f795ff9))
+* **installation:** upgrade rollback, no downgrade, honest Windows uninstall, Linux symlink removal ([#65](https://github.com/ccisnedev/modular_cli/issues/65)) ([b26ffea](https://github.com/ccisnedev/modular_cli/commit/b26ffeaf11c85a87bbe305d9a992424a54d2a52c))
+
 ## 0.11.0
 
 Issue [#52](https://github.com/macss-dev/modular_cli_sdk/issues/52).
@@ -1459,4 +1472,3 @@ job. See [ADR 0002](docs/adr/0002-a-command-previews-through-a-separate-method.m
 - `--quiet` / `-q` global flag — suppress informational messages
 - Working example with two modules (greetings + math)
 - Full test suite (unit + integration)
-
