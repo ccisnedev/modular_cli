@@ -1,0 +1,99 @@
+# Publishes one package to pub.dev.
+#
+# Called only by release-please.yml, after release-please has created the
+# package's tag.
+#
+# Idempotent: a version already on pub.dev is skipped with a notice, so a
+# failed run can be re-run from the Actions UI without republishing what went
+# out.
+#
+# The package's CHANGELOG.md lives at code/packages/<package>/, shared by every
+# language, and is copied into dart/ on the runner only, because pub.dev reads
+# the changelog from inside the package. The copy is never committed.
+
+name: Publish package
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        description: Directory under code/packages/, also the pub.dev package name.
+        required: true
+        type: string
+      version:
+        description: The version release-please just released.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pub:
+    name: pub.dev ${{ inputs.package }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code/packages/${{ inputs.package }}/dart
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Skip if already published
+        id: check
+        env:
+          PACKAGE: ${{ inputs.package }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" "https://pub.dev/api/packages/$PACKAGE/versions/$VERSION")
+          if [ "$status" = "200" ]; then
+            echo "::notice::$PACKAGE $VERSION is already on pub.dev. Skipping (idempotent re-run)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Manifest matches the release
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          actual=$(sed -nE 's/^version:[[:space:]]*([^[:space:]#]+).*/\1/p' pubspec.yaml)
+          [ "$actual" = "$VERSION" ] || { echo "pubspec.yaml is $actual, release is $VERSION" >&2; exit 1; }
+
+      - uses: dart-lang/setup-dart@v1
+        if: steps.check.outputs.skip != 'true'
+
+      - name: Resolve dependencies
+        if: steps.check.outputs.skip != 'true'
+        run: dart pub get
+
+      - name: Analyze
+        if: steps.check.outputs.skip != 'true'
+        run: dart analyze --fatal-infos
+
+      - name: Test
+        if: steps.check.outputs.skip != 'true'
+        run: dart test
+
+      - name: Copy the package changelog into the package
+        if: steps.check.outputs.skip != 'true'
+        run: cp ../CHANGELOG.md CHANGELOG.md
+
+      # Credentials, not GitHub OIDC: OIDC publishing needs a tag-push
+      # workflow configured per package on pub.dev, and here the tag is
+      # created by release-please inside this same run.
+      - name: Configure pub.dev credentials
+        if: steps.check.outputs.skip != 'true'
+        env:
+          PUB_CREDENTIALS_JSON: ${{ secrets.DART_PUB_CREDENTIALS_JSON }}
+        run: |
+          if [ -z "$PUB_CREDENTIALS_JSON" ]; then
+            echo "Missing DART_PUB_CREDENTIALS_JSON secret." >&2
+            exit 1
+          fi
+          mkdir -p "$HOME/.config/dart"
+          printf '%s' "$PUB_CREDENTIALS_JSON" > "$HOME/.config/dart/pub-credentials.json"
+
+      - name: Publish to pub.dev
+        if: steps.check.outputs.skip != 'true'
+        run: dart pub publish --force
