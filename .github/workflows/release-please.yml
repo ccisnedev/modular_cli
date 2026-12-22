@@ -1,0 +1,60 @@
+# Releases, per package.
+#
+# On every push to main, release-please updates one Release PR with the next
+# version and changelog of each package that has unreleased commits. Which
+# package a commit belongs to is decided by the paths it touches under
+# code/packages/<package>/. Merging a feature publishes nothing.
+#
+# Merging the Release PR creates one tag per released package
+# (`<package>-v<version>`), and the jobs below publish exactly those packages,
+# reading release-please's outputs. No tag push triggers anything.
+#
+# Token: RELEASE_PLEASE_TOKEN (a fine-grained token with contents and
+# pull-requests write) when it exists. With the default GITHUB_TOKEN, GitHub
+# does not run CI on the Release PR it opens, so its checks never report.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      modular_cli_sdk: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--release_created'] }}
+      modular_cli_sdk_version: ${{ steps.rp.outputs['code/packages/modular_cli_sdk--version'] }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: rp
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Publish order follows the dependency graph: preview_executor and
+  # cli_router, then modular_cli_sdk, then skillwire, then datajack. Each
+  # package that joins this repository gets a job here that `needs` the jobs
+  # of its in-repo dependencies, with the same always() guard as below, so a
+  # failed dependency stops its dependents and a skipped one does not.
+
+  modular_cli_sdk:
+    needs: release-please
+    if: needs.release-please.outputs.modular_cli_sdk == 'true'
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: modular_cli_sdk
+      version: ${{ needs.release-please.outputs.modular_cli_sdk_version }}
+    secrets: inherit
