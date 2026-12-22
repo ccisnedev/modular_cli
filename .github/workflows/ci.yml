@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [preview_executor, cli_router, modular_cli_sdk]
+        package: [preview_executor, cli_router, modular_cli_sdk, skillwire, datajack]
         os: [ubuntu-latest, windows-latest]
 
     steps:

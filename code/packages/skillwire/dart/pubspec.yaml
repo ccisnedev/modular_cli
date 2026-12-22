@@ -2,9 +2,10 @@ name: skillwire
 description: >-
   Deploys agent skills and subagents into AI coding hosts, resolving the path
   and file format each host expects. The infrastructure layer, not the payload.
-version: 0.2.0
-repository: https://github.com/ccisnedev/skillwire
-issue_tracker: https://github.com/ccisnedev/skillwire/issues
+version: 0.2.0 # x-release-please-version
+repository: https://github.com/ccisnedev/modular_cli/tree/main/code/packages/skillwire/dart
+homepage: https://github.com/ccisnedev/modular_cli
+issue_tracker: https://github.com/ccisnedev/modular_cli/issues
 
 environment:
   sdk: ^3.8.1

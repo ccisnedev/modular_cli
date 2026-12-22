@@ -7,7 +7,7 @@ Depends on no consumer CLI. `skillwire_cli`, `macss` and `inquiry` all embed it.
 
 Written in prose as *the `skillwire` package*, never as a bare `skillwire` — that
 names the executable. See
-[`../../docs/adr/0004-writing-the-name.md`](../../docs/adr/0004-writing-the-name.md).
+[`ccisnedev/skillwire: docs/adr/0004-writing-the-name.md`](https://github.com/ccisnedev/skillwire/blob/main/docs/adr/0004-writing-the-name.md).
 
-Specification: [`../../docs/PRD.md`](../../docs/PRD.md).
+Specification: [`ccisnedev/skillwire: docs/PRD.md`](https://github.com/ccisnedev/skillwire/blob/main/docs/PRD.md).
 Implementation starts at P1.
