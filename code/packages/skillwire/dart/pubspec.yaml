@@ -10,6 +10,8 @@ issue_tracker: https://github.com/ccisnedev/modular_cli/issues
 environment:
   sdk: ^3.8.1
 
+resolution: workspace
+
 # R12.8: preview_executor, never modular_cli_sdk. The package needs the
 # vocabulary for stating a change before making it and nothing above it.
 dependencies:

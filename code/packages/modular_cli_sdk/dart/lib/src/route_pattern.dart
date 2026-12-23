@@ -145,7 +145,7 @@ class RoutePattern {
   /// reports as `CliRoute.positionals`.
   List<String> get positionals => [
     ...requiredPositionals,
-    if (optionalPositional != null) optionalPositional!,
+    ?optionalPositional,
   ];
 
   /// The pattern as `cli_router` stores it on `CliRoute.pattern`: every

@@ -1,0 +1,23 @@
+# The pub workspace of this repository. It is not a package and is never
+# published.
+#
+# Every package resolves its in-repo siblings from their folders here, not
+# from pub.dev, so a pull request that changes one package runs the tests of
+# its dependents against that change. A dependent whose constraint excludes the
+# sibling's version in this repository fails `dart pub get`. On a Release PR,
+# that is the same failure the sibling-constraints gate reports.
+#
+# One `pubspec.lock` resolves the whole workspace, so the packages share one
+# version of every third-party dependency.
+name: modular_cli_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.8.1
+
+workspace:
+  - code/packages/preview_executor/dart
+  - code/packages/cli_router/dart
+  - code/packages/modular_cli_sdk/dart
+  - code/packages/skillwire/dart
+  - code/packages/datajack/dart
