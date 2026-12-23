@@ -13,6 +13,8 @@ documentation: https://pub.dev/documentation/modular_cli_sdk/latest
 environment:
   sdk: ^3.8.1
 
+resolution: workspace
+
 dependencies:
   cli_router: ^0.2.1
   preview_executor: ^0.1.0
@@ -22,8 +24,8 @@ dependencies:
   archive: ^4.7.1
 
 dev_dependencies:
-  lints: ^5.0.0
-  test: ^1.24.0
+  lints: ^6.1.0
+  test: ^1.31.0
 
 topics:
   - cli

@@ -29,6 +29,12 @@ docs/                # what concerns the whole family
 Each package keeps its own version. A path names the language from the start,
 so a second implementation is a sibling directory, not a move.
 
+The Dart packages form one [pub workspace](https://dart.dev/tools/pub/workspaces),
+declared in the root `pubspec.yaml`. Run `dart pub get` once, anywhere in the
+repository. Each package then resolves its siblings from their folders here,
+not from pub.dev, so a change to one package is tested against its dependents
+in the same pull request.
+
 ## Releases
 
 Pull requests are squash-merged and their titles are
